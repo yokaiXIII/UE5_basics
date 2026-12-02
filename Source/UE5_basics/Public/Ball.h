@@ -32,9 +32,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ball")
 	APlayerCharacter* GetHolder() const { return Holder; }
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Damage")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Damage")
 	float DamageFrequency = 1.0f;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Damage")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Damage")
 	float DamageAmount = 10.0f;
 
 protected:
