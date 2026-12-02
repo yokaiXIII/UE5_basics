@@ -156,6 +156,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	AimTimeline.TickTimeline(DeltaTime);
 	
+	CoolDown += DeltaTime;
 }
 
 void APlayerCharacter::OnComponentHit(UPrimitiveComponent* Component, AActor* OtherActor,
@@ -382,7 +383,10 @@ void APlayerCharacter::Attack()
 	if (!IsValid(Victim) || Victim->IsStun)
 		return;
 	
-	Victim->HealthComponent->GetDamage(99999.f);
+	if (CoolDown > 1.0f)
+		Victim->HealthComponent->GetDamage(99999.f);
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Black, "Ti ho attaccato!");
+		CoolDown = 0.0f;
 }
 
 void APlayerCharacter::NotifyControllerChanged()
