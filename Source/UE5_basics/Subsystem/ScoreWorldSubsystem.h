@@ -67,6 +67,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Score System")
 	void SetMatchMode(EBallMatchMode NewMode);
+	void ResetScores();
 
 	UFUNCTION(BlueprintPure, Category = "Score System")
 	EBallMatchMode GetMatchMode() const { return CurrentMode; }

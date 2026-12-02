@@ -185,6 +185,7 @@ void ABall::Released(FVector forward, bool resetHolder)
 	ToggleCollision(true);
 	Collider->SetSimulatePhysics(true);
 	Collider->SetPhysicsLinearVelocity(FVector::ZeroVector);
+	Collider->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 	Collider->AddImpulse(forward.GetSafeNormal() * ThrowStrength, NAME_None, true);
 
 	if (GEngine)

@@ -88,7 +88,7 @@ void APlayerCharacter::BeginPlay()
 		mesh->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnComponentHit);
 	}
 
-	PlayerMaterialInstance = UMaterialInstanceDynamic::Create(GetMesh()->GetMaterial(0) , 0);
+	// PlayerMaterialInstance = UMaterialInstanceDynamic::Create(GetMesh()->GetMaterial(0) , 0);
 
 	// Commentato perché la registrazione al team avviene da BluePrint su BP_PlayerController
 	// if (UWorld* World = GetWorld())
