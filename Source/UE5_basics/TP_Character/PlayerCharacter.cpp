@@ -118,6 +118,8 @@ void APlayerCharacter::HandleHealthToZero()
 		BallRetrived->Released(GetActorForwardVector(), true);
 		BallRetrived = nullptr;
 	}
+
+	OnGettingHit.Broadcast();
 }
 
 void APlayerCharacter::ToggleCommands(bool status)

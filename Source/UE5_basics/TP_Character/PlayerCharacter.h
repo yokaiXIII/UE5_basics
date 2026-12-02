@@ -18,6 +18,8 @@ class UEnhancedInputComponent;
 class UHealthComponent;
 class ABall;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnGettingHit);
+
 UCLASS()
 class UE5_BASICS_API APlayerCharacter : public ACharacter
 {
@@ -57,7 +59,9 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	ABall* BallRetrived;
-	
+
+	UPROPERTY(VisibleAnywhere, BlueprintAssignable)
+	FOnGettingHit OnGettingHit;
 	
 protected:
 	// Called when the game starts or when spawned
