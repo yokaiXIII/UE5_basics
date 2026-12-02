@@ -62,6 +62,12 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintAssignable)
 	FOnGettingHit OnGettingHit;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float MaxWalkSpeed = 500.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float WalkSpeedWithBall = 400.0f;
 	
 protected:
 	// Called when the game starts or when spawned
@@ -105,12 +111,6 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
 	UInputAction* AttackAction;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float MaxWalkSpeed = 500.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float WalkSpeedWithBall = 400.0f;
 	
 	UFUNCTION()
 	void HandleHealthToZero();
