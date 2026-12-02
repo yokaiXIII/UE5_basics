@@ -156,6 +156,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	AimTimeline.TickTimeline(DeltaTime);
 	
+	CoolDown += DeltaTime;
 }
 
 void APlayerCharacter::OnComponentHit(UPrimitiveComponent* Component, AActor* OtherActor,
@@ -323,9 +324,7 @@ void APlayerCharacter::HandleHit(AActor* hitter)
 	APlayerCharacter* player = Cast<APlayerCharacter>(hitter);
 	if(!IsValid(player))
 		return;
-
-
-
+	
 	HealthComponent->GetDamageFromPlayer(player);
 }
 
@@ -355,12 +354,10 @@ void APlayerCharacter::Throw()
 {
 	if (IsValid(BallRetrived) && BallRetrived != nullptr)
 	{
-
 		BallRetrived->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 		BallRetrived->Released(FollowCamera->GetForwardVector());
 
 		BallRetrived = nullptr;
-		
 		
 		return;
 	}
@@ -382,7 +379,11 @@ void APlayerCharacter::Attack()
 	if (!IsValid(Victim) || Victim->IsStun)
 		return;
 	
-	Victim->HealthComponent->GetDamage(99999.f);
+	if (CoolDown > 1.0f)
+		Victim->HealthComponent->GetDamage(99999.f);
+		HealthComponent->GetDamage(33.0f);
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Black, "Ti ho attaccato!");
+		CoolDown = 0.0f;
 }
 
 void APlayerCharacter::NotifyControllerChanged()

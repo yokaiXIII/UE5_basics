@@ -177,4 +177,6 @@ private:
 
 	UPROPERTY()
 	UMaterialInstanceDynamic* PlayerMaterialInstance;
+	
+	float CoolDown = 0.0f;
 };
