@@ -158,6 +158,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Teams")
 	void SetPlayerTeam(FTeam TeamName);
 	FString GetPlayerTeam();
+	
+	/** Handles cooldown and damage from it */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float AmountCoolDown = 1.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DamageCoolDown = 33.0f;
 
 private:
 	UFUNCTION()

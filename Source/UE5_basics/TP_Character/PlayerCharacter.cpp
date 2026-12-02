@@ -379,11 +379,11 @@ void APlayerCharacter::Attack()
 	if (!IsValid(Victim) || Victim->IsStun)
 		return;
 	
-	if (CoolDown > 1.0f)
-		Victim->HealthComponent->GetDamage(99999.f);
-		HealthComponent->GetDamage(33.0f);
-		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Black, "Ti ho attaccato!");
+	if (CoolDown > AmountCoolDown)
 		CoolDown = 0.0f;
+		Victim->HealthComponent->GetDamage(99999.f);
+		HealthComponent->GetDamage(DamageCoolDown);
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Black, "Ti ho attaccato!");
 }
 
 void APlayerCharacter::NotifyControllerChanged()
