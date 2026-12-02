@@ -35,7 +35,7 @@ APlayerCharacter::APlayerCharacter()
 	// instead of recompiling to adjust them
 	GetCharacterMovement()->JumpZVelocity = 500.f;
 	GetCharacterMovement()->AirControl = 0.35f;
-	GetCharacterMovement()->MaxWalkSpeed = 500.f;
+	GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
 	GetCharacterMovement()->MinAnalogWalkSpeed = 20.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
@@ -338,7 +338,7 @@ void APlayerCharacter::PickupBall(ABall* Ball)
 		return;
 	
 	BallRetrived = Ball;
-	
+	GetCharacterMovement()->MaxWalkSpeed = WalkSpeedWithBall;
 
 	FAttachmentTransformRules Rules(
 			EAttachmentRule::SnapToTarget,   // Location
@@ -354,6 +354,8 @@ void APlayerCharacter::Throw()
 {
 	if (IsValid(BallRetrived) && BallRetrived != nullptr)
 	{
+
+		GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
 		BallRetrived->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 		BallRetrived->Released(FollowCamera->GetForwardVector());
 
