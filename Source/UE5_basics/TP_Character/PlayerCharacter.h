@@ -101,6 +101,12 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
 	UInputAction* AttackAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float MaxWalkSpeed = 500.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float WalkSpeedWithBall = 400.0f;
 	
 	UFUNCTION()
 	void HandleHealthToZero();
@@ -158,6 +164,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Teams")
 	void SetPlayerTeam(FTeam TeamName);
 	FString GetPlayerTeam();
+	
+	/** Handles cooldown and damage from it */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float AmountCoolDown = 1.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DamageCoolDown = 33.0f;
 
 private:
 	UFUNCTION()
@@ -177,4 +190,6 @@ private:
 
 	UPROPERTY()
 	UMaterialInstanceDynamic* PlayerMaterialInstance;
+	
+	float CoolDown = 0.0f;
 };

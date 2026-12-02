@@ -35,7 +35,7 @@ APlayerCharacter::APlayerCharacter()
 	// instead of recompiling to adjust them
 	GetCharacterMovement()->JumpZVelocity = 500.f;
 	GetCharacterMovement()->AirControl = 0.35f;
-	GetCharacterMovement()->MaxWalkSpeed = 500.f;
+	GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
 	GetCharacterMovement()->MinAnalogWalkSpeed = 20.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
@@ -88,7 +88,7 @@ void APlayerCharacter::BeginPlay()
 		mesh->OnComponentHit.AddDynamic(this, &APlayerCharacter::OnComponentHit);
 	}
 
-	PlayerMaterialInstance = UMaterialInstanceDynamic::Create(GetMesh()->GetMaterial(0) , 0);
+	// PlayerMaterialInstance = UMaterialInstanceDynamic::Create(GetMesh()->GetMaterial(0) , 0);
 
 	// Commentato perché la registrazione al team avviene da BluePrint su BP_PlayerController
 	// if (UWorld* World = GetWorld())
@@ -156,6 +156,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 
 	AimTimeline.TickTimeline(DeltaTime);
 	
+	CoolDown += DeltaTime;
 }
 
 void APlayerCharacter::OnComponentHit(UPrimitiveComponent* Component, AActor* OtherActor,
@@ -323,9 +324,7 @@ void APlayerCharacter::HandleHit(AActor* hitter)
 	APlayerCharacter* player = Cast<APlayerCharacter>(hitter);
 	if(!IsValid(player))
 		return;
-
-
-
+	
 	HealthComponent->GetDamageFromPlayer(player);
 }
 
@@ -339,7 +338,7 @@ void APlayerCharacter::PickupBall(ABall* Ball)
 		return;
 	
 	BallRetrived = Ball;
-	
+	GetCharacterMovement()->MaxWalkSpeed = WalkSpeedWithBall;
 
 	FAttachmentTransformRules Rules(
 			EAttachmentRule::SnapToTarget,   // Location
@@ -356,11 +355,11 @@ void APlayerCharacter::Throw()
 	if (IsValid(BallRetrived) && BallRetrived != nullptr)
 	{
 
+		GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
 		BallRetrived->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 		BallRetrived->Released(FollowCamera->GetForwardVector());
 
 		BallRetrived = nullptr;
-		
 		
 		return;
 	}
@@ -382,7 +381,11 @@ void APlayerCharacter::Attack()
 	if (!IsValid(Victim) || Victim->IsStun)
 		return;
 	
-	Victim->HealthComponent->GetDamage(99999.f);
+	if (CoolDown > AmountCoolDown)
+		CoolDown = 0.0f;
+		Victim->HealthComponent->GetDamage(99999.f);
+		HealthComponent->GetDamage(DamageCoolDown);
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Black, "Ti ho attaccato!");
 }
 
 void APlayerCharacter::NotifyControllerChanged()

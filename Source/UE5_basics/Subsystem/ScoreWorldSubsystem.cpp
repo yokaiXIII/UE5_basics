@@ -5,6 +5,8 @@
 
 #include <UE5_basics/TP_Character/PlayerCharacter.h>
 
+#include "Kismet/GameplayStatics.h"
+
 void UScoreWorldSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
@@ -91,6 +93,27 @@ void UScoreWorldSubsystem::SetMatchMode(EBallMatchMode NewMode)
 			: TEXT("Modalita: Tutti contro tutti (Team 1-4)");
 		GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Cyan, ModeText);
 	}
+	
+	TArray<AActor*> FoundActors;
+	UGameplayStatics::GetAllActorsOfClass(
+		this,                               // World context object
+		APlayerCharacter::StaticClass(),    // Actor class
+		FoundActors                         // (Output) Result
+	);
+
+	TArray<APlayerCharacter*> Players;
+	Players.Reserve(FoundActors.Num());
+	for (AActor* Actor : FoundActors)
+	{
+		if (APlayerCharacter* PC = Cast<APlayerCharacter>(Actor))
+		{
+			FTeam assignedTeam;
+			RegisterNewPlayer(PC, assignedTeam);
+		}
+	}
+	
+	ResetScores();
+
 }
 
 //Adding score to player 
@@ -123,6 +146,14 @@ void UScoreWorldSubsystem::AddScore(APlayerCharacter* ScorerActor, int amount)
 			OnScoreChanged.Broadcast(team.Score);
 			break;
 		}
+	}
+}
+
+void UScoreWorldSubsystem::ResetScores()
+{
+	for (FTeam& team : Teams)
+	{
+		team.Score = 0;
 	}
 }
 
