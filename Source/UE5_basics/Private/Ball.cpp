@@ -152,6 +152,8 @@ bool ABall::RetrivedBy(APlayerCharacter* perpetrator)
 
 void ABall::Released(FVector forward, bool resetHolder)
 {
+	// true per tutta la vita della funzione
+	TGuardValue<bool> ReleaseGuard(bIsBeingReleased, true);
 	DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 
 	bClearHolderAfterTimer = resetHolder;
